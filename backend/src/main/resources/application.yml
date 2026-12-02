@@ -1,0 +1,38 @@
+spring:
+  application:
+    name: city-events-platform
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:127.0.0.1}:${POSTGRES_PORT:5434}/${POSTGRES_DB:city_events}
+    username: ${POSTGRES_USER:city_events}
+    password: ${POSTGRES_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+  liquibase:
+    change-log: classpath:db/migration/db.changelog-master.yaml
+  sql:
+    init:
+      mode: never
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+
+server:
+  port: ${SERVER_PORT:8080}
+
+app:
+  auth:
+    jwt-secret-base64: ${JWT_SECRET_BASE64}
+    issuer: ${JWT_ISSUER:city-events-platform}
+    audience: ${JWT_AUDIENCE:city-events-mobile}
+    access-token-ttl: ${JWT_ACCESS_TOKEN_TTL:15m}
+    refresh-token-ttl: ${REFRESH_TOKEN_TTL:30d}
+  events:
+    kyiv:
+      min-latitude: ${KYIV_MIN_LATITUDE:50.20}
+      max-latitude: ${KYIV_MAX_LATITUDE:50.65}
+      min-longitude: ${KYIV_MIN_LONGITUDE:30.20}
+      max-longitude: ${KYIV_MAX_LONGITUDE:30.90}

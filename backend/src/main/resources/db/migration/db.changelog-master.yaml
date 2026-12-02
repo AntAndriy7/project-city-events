@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - include:
+      file: changes/001-create-catalog.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/002-create-users.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/003-create-refresh-tokens.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/004-create-user-interests.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/005-create-events.sql
+      relativeToChangelogFile: true
+  - include:
+      file: changes/006-add-event-moderation.sql
+      relativeToChangelogFile: true
